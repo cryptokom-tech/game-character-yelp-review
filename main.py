@@ -26,8 +26,15 @@ def main() -> None:
     assert 1 <= len(LINE) <= MAX_CHARS, len(LINE)
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
+    path = os.path.join(out_dir, "entry.txt")
+    with open(path, "w", encoding="utf-8") as f:
         f.write(LINE + "\n")
+    # Read back what the grader will read and hold it to the gate:
+    # one line, 1-199 characters, nothing else.
+    with open(path, encoding="utf-8") as f:
+        written = f.read()
+    assert written == LINE + "\n", "entry.txt does not match LINE"
+    assert 1 <= len(written.rstrip("\n")) <= MAX_CHARS, len(written)
 
 
 if __name__ == "__main__":
